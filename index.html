@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nitro VPN</title>
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#080c18; --card:#111830; --line:#1c2747; --txt:#eef2ff; --mut:#8e9ac0;
+  --pri:#3b82f6; --pri2:#2563eb; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    color-scheme: light;
+    --bg:#f1f5fd; --card:#ffffff; --line:#dde5f6; --txt:#0f172a; --mut:#64748b;
+  }
+}
+:root[data-theme="light"]{ color-scheme: light; --bg:#f1f5fd; --card:#fff; --line:#dde5f6; --txt:#0f172a; --mut:#64748b; }
+:root[data-theme="dark"]{ color-scheme: dark; --bg:#080c18; --card:#111830; --line:#1c2747; --txt:#eef2ff; --mut:#8e9ac0; }
+html{ scroll-padding-top:env(safe-area-inset-top,0px); }
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body{
+  margin:0; background:var(--bg); color:var(--txt);
+  font-family:Tahoma,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));
+  min-height:100vh;
+}
+.wrap{ max-width:520px; margin:0 auto; padding:14px 16px; }
+.demo{ background:rgba(245,158,11,.15); color:var(--warn); border:1px solid rgba(245,158,11,.4); border-radius:12px; padding:8px 12px; font-size:12px; margin-bottom:12px; }
+header{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.logo{ width:46px; height:46px; flex:none; }
+.hello small{ color:var(--mut); font-size:12px; display:block; }
+.hello b{ font-size:17px; }
+.wallet{
+  background:linear-gradient(135deg,#5b8def 0%,#2563eb 55%,#1d4ed8 100%);
+  border-radius:26px; padding:22px 20px; color:#fff; box-shadow:0 14px 34px rgba(37,99,235,.35);
+}
+.wallet .lbl{ display:flex; align-items:center; gap:8px; font-size:14px; opacity:.92; }
+.wallet .amt{ font-size:34px; font-weight:700; margin:10px 0 18px; letter-spacing:.5px; }
+.wallet .amt span{ font-size:16px; font-weight:400; opacity:.9; }
+.row{ display:flex; gap:10px; }
+.btn{
+  flex:1; border:0; border-radius:16px; padding:13px 10px; font:inherit; font-size:14px; font-weight:600; cursor:pointer;
+  background:var(--pri); color:#fff;
+}
+.btn.light{ background:#fff; color:#1d4ed8; }
+.btn.ghost{ background:rgba(255,255,255,.18); color:#fff; }
+.btn.line{ background:transparent; border:1px solid var(--line); color:var(--txt); }
+.grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+.tile{
+  background:var(--card); border:1px solid var(--line); border-radius:22px; padding:20px 12px; text-align:center;
+  font:inherit; color:var(--txt); font-size:14px; cursor:pointer;
+}
+.tile .ic{ width:52px; height:52px; border-radius:16px; margin:0 auto 10px; display:grid; place-items:center; font-size:26px; }
+.banner{
+  background:var(--card); border:1px solid var(--line); border-radius:22px; padding:16px; display:flex; align-items:center; gap:12px; margin-bottom:16px;
+}
+.banner .ic{ font-size:28px; }
+.banner p{ margin:0; flex:1; font-size:13px; color:var(--mut); }
+.banner b{ display:block; color:var(--txt); font-size:15px; margin-bottom:2px; }
+.banner button{ flex:none; padding:10px 14px; flex:0 0 auto; }
+h2{ font-size:15px; margin:18px 0 10px; }
+.svc{ background:var(--card); border:1px solid var(--line); border-radius:20px; padding:14px; margin-bottom:12px; }
+.svc .top{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.svc .name{ font-weight:700; direction:ltr; unicode-bidi:plaintext; }
+.svc .plan{ color:var(--mut); font-size:12px; margin-top:2px; }
+.pill{ font-size:11px; padding:4px 9px; border-radius:99px; background:rgba(34,197,94,.15); color:var(--ok); white-space:nowrap; }
+.pill.warn{ background:rgba(245,158,11,.15); color:var(--warn); }
+.pill.bad{ background:rgba(239,68,68,.15); color:var(--bad); }
+.bar{ height:8px; background:var(--line); border-radius:99px; margin:12px 0 6px; overflow:hidden; }
+.bar i{ display:block; height:100%; background:linear-gradient(90deg,#3b82f6,#22d3ee); border-radius:99px; }
+.meta{ display:flex; justify-content:space-between; font-size:12px; color:var(--mut); margin-bottom:10px; }
+.empty{ text-align:center; color:var(--mut); padding:30px 10px; font-size:14px; }
+.panel{ background:var(--card); border:1px solid var(--line); border-radius:22px; padding:16px; margin-bottom:14px; }
+.panel label{ display:flex; justify-content:space-between; font-size:13px; color:var(--mut); margin-bottom:8px; }
+.panel label b{ color:var(--txt); }
+input[type=range]{ width:100%; accent-color:var(--pri); }
+.chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.chip{ border:1px solid var(--line); background:transparent; color:var(--txt); border-radius:12px; padding:9px 14px; font:inherit; font-size:13px; cursor:pointer; }
+.chip.on{ background:var(--pri); border-color:var(--pri); color:#fff; }
+.price{ text-align:center; margin:6px 0 14px; }
+.price small{ color:var(--mut); font-size:12px; display:block; }
+.price b{ font-size:30px; }
+.list div{ display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid var(--line); font-size:14px; }
+.list div:last-child{ border:0; }
+.list span{ color:var(--mut); }
+nav{
+  position:fixed; right:12px; left:12px; bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  max-width:496px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:24px;
+  display:flex; padding:6px; box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+nav button{
+  flex:1; border:0; background:transparent; color:var(--mut); font:inherit; font-size:11px; padding:8px 0; border-radius:18px; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+}
+nav button span{ font-size:20px; line-height:1; }
+nav button.on{ background:var(--pri2); color:#fff; }
+.view{ display:none; }
+.view.on{ display:block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="demo" class="demo" hidden>این یه نمونه‌ست. تو ربات، اطلاعات واقعی خودت نمایش داده میشه.</div>
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <polygon points="32,3 57,17 57,47 32,61 7,47 7,17" fill="#0b1330" stroke="#22d3ee" stroke-width="3"/>
+      <polygon points="36,10 20,35 31,35 27,54 45,27 34,27 40,10" fill="#facc15"/>
+    </svg>
+    <div class="hello"><small>خوش اومدی</small><b id="uname">…</b></div>
+  </header>
+
+  <!-- خانه -->
+  <section id="v-home" class="view on">
+    <div class="wallet">
+      <div class="lbl">💳 موجودی کیف پول</div>
+      <div class="amt"><span id="bal">0</span> <span>تومان</span></div>
+      <div class="row">
+        <button class="btn light" data-go="act_topup">➕ شارژ کیف پول</button>
+        <button class="btn ghost" data-go="act_hist">🕘 تاریخچه</button>
+      </div>
+    </div>
+    <div class="grid">
+      <button class="tile" data-tab="buy"><div class="ic" style="background:rgba(34,197,94,.15)">🛒</div>خرید سرویس</button>
+      <button class="tile" data-tab="svc"><div class="ic" style="background:rgba(250,204,21,.15)">📲</div>سرویس‌های من</button>
+      <button class="tile" data-tab="acc"><div class="ic" style="background:rgba(99,102,241,.18)">👤</div>حساب کاربری</button>
+      <button class="tile" data-go="act_support"><div class="ic" style="background:rgba(249,115,22,.16)">🎧</div>پشتیبانی</button>
+    </div>
+    <div class="banner">
+      <div class="ic">🎁</div>
+      <p><b>دریافت اکانت تست</b>قبل از خرید، رایگان امتحان کن</p>
+      <button class="btn" data-go="act_test">دریافت</button>
+    </div>
+    <h2>سرویس‌های فعال</h2>
+    <div id="homeSvc"></div>
+  </section>
+
+  <!-- سرویس‌ها -->
+  <section id="v-svc" class="view">
+    <h2>سرویس‌های من</h2>
+    <div id="svcList"></div>
+  </section>
+
+  <!-- خرید -->
+  <section id="v-buy" class="view">
+    <h2>ساخت سرویس دلخواه</h2>
+    <div class="panel">
+      <label>حجم <b><span id="gbv">50</span> گیگ</b></label>
+      <input id="gb" type="range" min="10" max="200" step="10" value="50">
+      <div style="height:16px"></div>
+      <label>مدت سرویس</label>
+      <div id="months" class="chips"></div>
+      <label>تعداد کاربر</label>
+      <div id="users" class="chips"></div>
+      <div class="price"><small>مبلغ قابل پرداخت</small><b id="price">0</b> <span>تومان</span></div>
+      <button id="go" class="btn" style="width:100%">ادامه خرید در ربات ⬅️</button>
+    </div>
+  </section>
+
+  <!-- حساب -->
+  <section id="v-acc" class="view">
+    <h2>حساب کاربری</h2>
+    <div class="panel list">
+      <div><span>نام</span><b id="a-name"></b></div>
+      <div><span>موجودی کیف پول</span><b id="a-bal"></b></div>
+      <div><span>تعداد سرویس‌ها</span><b id="a-cnt"></b></div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn line" data-go="act_ref">👥 دعوت دوستان</button>
+      <button class="btn line" data-go="act_help">💡 آموزش</button>
+    </div>
+    <div class="row">
+      <button class="btn line" data-go="act_renew">♻️ تمدید سرویس</button>
+      <button class="btn line" data-go="act_support">🎧 پشتیبانی</button>
+    </div>
+  </section>
+</div>
+
+<nav>
+  <button data-tab="home" class="on"><span>🏠</span>خانه</button>
+  <button data-tab="svc"><span>📲</span>سرویس‌ها</button>
+  <button data-tab="buy"><span>🛒</span>خرید</button>
+  <button data-tab="acc"><span>👤</span>حساب</button>
+</nav>
+
+<script>
+(function(){
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
+
+  function parse(){
+    try{
+      var p = new URLSearchParams(location.search).get("d");
+      if(!p) return null;
+      var s = p.replace(/-/g,"+").replace(/_/g,"/");
+      while(s.length % 4) s += "=";
+      var bin = atob(s);
+      var bytes = Uint8Array.from(bin, function(c){ return c.charCodeAt(0); });
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }catch(e){ return null; }
+  }
+  var data = parse();
+  var demo = !data;
+  if (demo) {
+    data = {n:"کاربر نمونه", b:150000, u:"YourBot", r:[3000,3500,4000,15000],
+            s:[{i:"1001",u:"nitro_ab12cd",p:"50 گیگ | 3 ماهه | 2 کاربره",x:12.4,l:50,d:61}]};
+    document.getElementById("demo").hidden = false;
+  }
+
+  function fmt(n){ return Number(n).toLocaleString("en-US"); }
+  function $(id){ return document.getElementById(id); }
+  function go(param){
+    var url = "https://t.me/" + data.u + "?start=" + param;
+    if (tg && tg.openTelegramLink) { tg.openTelegramLink(url); setTimeout(function(){ try{ tg.close(); }catch(e){} }, 200); }
+    else { location.href = url; }
+  }
+
+  $("uname").textContent = data.n || "";
+  $("bal").textContent = fmt(data.b || 0);
+  $("a-name").textContent = data.n || "";
+  $("a-bal").textContent = fmt(data.b || 0) + " تومان";
+  $("a-cnt").textContent = (data.s || []).length;
+
+  function svcCard(s){
+    var lim = s.l || 0, used = s.x || 0;
+    var pct = lim ? Math.min(100, Math.round(used / lim * 100)) : 0;
+    var d = (typeof s.d === "number") ? s.d : null;
+    var pill = d === null ? "" : (d < 0 ? '<span class="pill bad">منقضی شده</span>' : (d <= 5 ? '<span class="pill warn">' + d + ' روز مانده</span>' : '<span class="pill">' + d + ' روز مانده</span>'));
+    var usage = (typeof s.x === "number") ? (used + ' از ' + lim + ' گیگ') : 'مصرف: بعد از اتصال به پنل نمایش داده میشه';
+    return '<div class="svc"><div class="top"><div><div class="name">' + esc(s.u) + '</div><div class="plan">' + esc(s.p) + '</div></div>' + pill + '</div>'
+      + '<div class="bar"><i style="width:' + pct + '%"></i></div>'
+      + '<div class="meta"><span>' + usage + '</span><span>' + pct + '٪</span></div>'
+      + '<button class="btn line" style="width:100%" data-go="act_link_' + esc(s.i) + '">🔗 دریافت لینک اشتراک</button></div>';
+  }
+  function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  var svcs = data.s || [];
+  $("svcList").innerHTML = svcs.length ? svcs.map(svcCard).join("") : '<div class="empty">هنوز سرویسی نداری 📭<br>از بخش خرید یکی بساز</div>';
+  $("homeSvc").innerHTML = svcs.length ? svcs.slice(0,2).map(svcCard).join("") : '<div class="empty">هنوز سرویسی نداری 📭</div>';
+
+  // خرید
+  var r = data.r || [3000,3500,4000,15000];
+  var sel = {g:50, m:1, u:1};
+  function price(){
+    var rate = sel.m === 1 ? r[0] : (sel.m <= 3 ? r[1] : r[2]);
+    return sel.g * rate + (sel.u - 1) * r[3];
+  }
+  function chips(id, arr, key, label){
+    $(id).innerHTML = arr.map(function(v){ return '<button class="chip' + (sel[key] === v ? ' on' : '') + '" data-k="' + key + '" data-v="' + v + '">' + label(v) + '</button>'; }).join("");
+  }
+  function render(){
+    $("gbv").textContent = sel.g;
+    chips("months", [1,2,3,4,5,6], "m", function(v){ return v + " ماهه"; });
+    chips("users", [1,2,3,4,5], "u", function(v){ return v + " کاربره"; });
+    $("price").textContent = fmt(price());
+  }
+  $("gb").addEventListener("input", function(e){ sel.g = +e.target.value; render(); });
+  document.addEventListener("click", function(e){
+    var c = e.target.closest(".chip");
+    if (c) { sel[c.dataset.k] = +c.dataset.v; render(); return; }
+    var g = e.target.closest("[data-go]");
+    if (g) { go(g.dataset.go); return; }
+    var t = e.target.closest("[data-tab]");
+    if (t) { show(t.dataset.tab); }
+  });
+  $("go").addEventListener("click", function(){ go("b_" + sel.g + "_" + sel.m + "_" + sel.u); });
+
+  function show(tab){
+    ["home","svc","buy","acc"].forEach(function(n){
+      $("v-" + n).classList.toggle("on", n === tab);
+    });
+    document.querySelectorAll("nav button").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === tab); });
+    window.scrollTo(0, 0);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
